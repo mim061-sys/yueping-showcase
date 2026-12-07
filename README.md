@@ -1,44 +1,36 @@
-# 跃屏 YuePing
+# YuePing — 2D to 3D Video
 
-### 让普通影像拥有空间感
+Turn a short 2D video into a clip with a sense of depth. YuePing is a browser-based prototype that estimates depth from a single video and uses it to create stereo or motion-parallax effects.
 
-跃屏是一个 AI 辅助的 2D → 3D 影像转换原型：上传短视频，在浏览器中估计深度并生成不同形式的立体视觉效果。
+**[Try the converter (Chinese UI)](https://mikes-eye.pages.dev/converter) · [Visit the project site](https://mikes-eye.pages.dev/)**
 
-**[在线体验](https://yunteng-ma-yueping.modesthen17.chatgpt.site/) · [进入转换器](https://yunteng-ma-yueping.modesthen17.chatgpt.site/converter.html) · [查看演示](https://yunteng-ma-yueping.modesthen17.chatgpt.site/demo.html)**
+![Preview of the YuePing video demo](poster.jpg)
 
-![跃屏演示预览](poster.jpg)
+## Watch the demos
 
-## 能做什么
+Compare the [original clip](original.mp4) and its [estimated depth map](depth.mp4) with three ways of showing depth:
 
-- **红蓝 3D**：生成适合红蓝眼镜观看的画面。
-- **左右分屏 SBS**：以左右双视图表达立体视差。
-- **摆动视差**：用视角交替展示空间层次，不依赖专用眼镜。
-- **浏览器端推理**：核心深度估计与画面处理在浏览器中运行。
-- **视频导出**：预览处理结果，并保留原声进行导出。
-
-## 演示素材
-
-| 原始素材 | 转换效果 |
+| Output | How to view it |
 | --- | --- |
-| [原视频](original.mp4) | [红蓝 3D](anaglyph.mp4) |
-| [深度图](depth.mp4) | [左右分屏 SBS](sbs.mp4) |
-| — | [摆动视差](wiggle.mp4) |
+| [Red/cyan anaglyph](anaglyph.mp4) | Use red/cyan 3D glasses. |
+| [Side-by-side stereo](sbs.mp4) | View the left and right images in a compatible stereo player or headset. |
+| [Wiggle parallax](wiggle.mp4) | Watch the alternating viewpoints without special glasses. |
 
-## 工作流程
+## How it works
 
 ```mermaid
 flowchart LR
-  A[选择短视频] --> B[浏览器端深度估计]
-  B --> C[生成视差与立体画面]
-  C --> D[预览与原声导出]
+  A[Choose a short video] --> B[Estimate depth in the browser]
+  B --> C[Generate alternate viewpoints]
+  C --> D[Preview and export with original audio]
 ```
 
-采用 Depth Anything V2 与 ONNX Runtime Web 构建深度推理流程，结合浏览器视频处理与媒体导出能力完成体验闭环。
+Depth Anything V2 and ONNX Runtime Web handle depth estimation in the browser. YuePing uses the estimated depth to synthesize alternate views, then lets you preview and export the result with the original audio.
 
-## 当前边界
+## Prototype limitations
 
-这是持续迭代中的产品原型。2D 转 3D 是基于估计深度合成的视觉效果，并非真实双目拍摄；复杂遮挡、细小结构及快速运动可能出现瑕疵。实际性能取决于设备与浏览器，当前在线版本以页面标注的限制为准。
+The stereo views are synthesized from estimated depth, not captured with two cameras. Occlusions, fine detail, and fast motion can produce artifacts. Processing speed depends on your device and browser.
 
-## 关于本仓库
+## About this repository
 
-**本仓库仅用于作品展示，不包含转换源码、模型权重、账号数据库或个人简历。** 完整实现保持私有。展示素材不代表授予本项目源码或品牌的开源许可；第三方技术遵循其各自许可。
+This repository is a portfolio showcase. It contains the demo media and documentation, not the converter source code, model weights, account data, or personal files. The showcase does not grant an open-source license for the implementation or the YuePing brand. Third-party components are governed by their own licenses.
